@@ -64,14 +64,14 @@
 
 ## 安装
 
-**在 Obsidian 里安装**：打开「设置 → 外观 → 主题 → 管理」，搜索 **Nox Aeterna**，点「安装并使用」。
+**在 Obsidian 里安装**：打开「设置 → 外观 → 主题 → 管理」，搜索 **Nox Aeterna**，点「下载并使用」。
 
 **手动安装**：把 `theme.css` 和 `manifest.json` 复制到 `<你的库>/.obsidian/themes/Nox Aeterna/`，再到「设置 → 外观」里选择本主题。
 
 **建议**：
 
 - 安装 [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) 插件，所有选项都在里面；不装时按默认值显示。
-- 把「设置 → 外观 → 基础颜色方案」设为**暗色**，Excalidraw 等插件按它决定配色。
+- 把「设置 → 外观 → 基础颜色」设为**深色**，Excalidraw 等插件按它决定配色。
 
 ## Style Settings 选项
 

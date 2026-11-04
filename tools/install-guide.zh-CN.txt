@@ -1,0 +1,91 @@
+Nox Aeterna · 永夜  Obsidian 主题 {version}  手动安装包
+=====================================================
+
+这个压缩包给连不上 Obsidian 官方主题商店的用户。能连上的话，直接在
+「设置 → 外观 → 主题 → 管理」里搜索 Nox Aeterna，点「下载并使用」，不需要这个压缩包。
+
+需要 Obsidian {min_app} 或更新的版本，只支持桌面端（Windows / macOS / Linux）。
+少数效果需要 Obsidian 1.12 或更新的安装包（版本见「设置 → 关于」），旧安装包会退回较简单的样式。
+主题和插件都是按库安装的，有几个库就要各放一份。
+
+
+压缩包里有什么
+--------------
+
+  Nox Aeterna/       主题本体（必装）：manifest.json、theme.css
+  licenses/          许可证和第三方素材声明
+  安装说明.txt       本文件
+
+
+第一步  安装主题
+----------------
+
+1. 打开 Obsidian 的「设置 → 外观」，点「主题」一行右边的文件夹图标（打开主题文件夹），
+   会打开 <你的库>/.obsidian/themes/ 文件夹（没有的话会自动新建）。
+
+2. 把整个 Nox Aeterna 文件夹复制进去。复制完应该是这样：
+
+     <你的库>/.obsidian/themes/Nox Aeterna/manifest.json
+     <你的库>/.obsidian/themes/Nox Aeterna/theme.css
+
+   文件夹名必须是 Nox Aeterna（中间一个空格），里面不要再多套一层文件夹。
+
+3. 关掉设置再打开，在「主题」一行的下拉框里选 Nox Aeterna。
+   下拉框里还没有的话，重启 Obsidian。
+
+4. 这是深色主题：把「设置 → 外观 → 基础颜色」设为「深色」，Excalidraw 等插件按它决定配色。
+
+
+第二步  安装 Style Settings 插件（强烈建议）
+--------------------------------------------
+
+主题的所有选项（纹理、闪电纹、各处装饰、文件夹图标、大纲样式、标题中文字体、配色等）
+都要在 Style Settings 插件里调。不装也能正常用，全部按默认样式显示。
+
+国内可以从 PKMer 下载：https://pkmer.cn/
+  - 在插件市场 https://pkmer.cn/products/plugin/pluginMarket/ 搜索 Style Settings 下载
+    （网站要求的话，先注册登录）。
+  - PKMer 还有一个「Pkmer Market」插件，装好以后可以在 Obsidian 里直接安装其他插件：
+    https://pkmer.cn/products/market/
+
+手动安装下载到的插件：
+
+1. 打开「设置 → 第三方插件」。第一次用时这一页会显示「允许社区插件」，点「开启」。
+
+2. 点「已安装插件」一行的文件夹图标（打开插件文件夹），在里面新建文件夹
+   obsidian-style-settings，把解压出来的 main.js、manifest.json、styles.css 放进去：
+
+     <你的库>/.obsidian/plugins/obsidian-style-settings/main.js
+     <你的库>/.obsidian/plugins/obsidian-style-settings/manifest.json
+     <你的库>/.obsidian/plugins/obsidian-style-settings/styles.css
+
+3. 点「已安装插件」一行的刷新图标（重新加载插件），打开 Style Settings 的开关。
+
+4. 设置左栏下方会多出「Style Settings」，里面的「Nox Aeterna · 永夜」就是本主题的选项。
+   最上面的「设置语言」可以切换中文或英文。
+
+
+关于字体
+--------
+
+字体全部内嵌在主题里，不用另装，断网也能正常显示。
+
+- 中文默认用思源宋体：电脑上装了思源宋体（Source Han Serif，也叫 Noto Serif SC）就用装好的；
+  没装时用主题内嵌的 6763 个常用汉字（GB2312）子集，子集里没有的生僻字、繁体字用系统宋体显示。
+  想要完整字形，可以自己装思源宋体：
+    https://github.com/adobe-fonts/source-han-serif/releases
+    下载 09_SourceHanSerifSC.zip（简体中文，字最全），或者体积小一半的 14_SourceHanSerifCN.zip，
+    里面的字重全部装上。
+    安装：双击字体文件，在预览窗口里点「安装」；装完要完全退出 Obsidian 再重新打开。
+- Style Settings 的「排版 → 标题中文字体」还可以把标题换成汇文明朝体（需要自己安装）
+  或华文宋体（macOS 自带）。
+
+
+更新和卸载
+----------
+
+- 手动安装不会自动更新。出新版本时，用新的 manifest.json 和 theme.css 覆盖
+  Nox Aeterna 文件夹里的旧文件即可，Style Settings 里的设置不会丢。
+- 卸载：在「主题」下拉框里换回「默认」，再删掉 <你的库>/.obsidian/themes/Nox Aeterna 文件夹。
+
+主题以 MIT 许可发布；字体和图案素材的许可见 licenses 文件夹。

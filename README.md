@@ -91,7 +91,7 @@ Add `|noframe` after an image to leave that image unframed.
 
 - Desktop only. Mobile has not been tested.
 - Chinese text uses Noto Serif SC / Source Han Serif if installed, otherwise an embedded subset of 6,763 common characters.
-- A few effects need Chromium 135 or later, which comes with the Obsidian 1.12 installer or newer (see *Settings → About*). Older installers get simpler fallbacks.
+- A few effects need Chromium 135 or later, which comes with the Obsidian 1.12 installer or newer (see *Settings → General*). Older installers get simpler fallbacks.
 - Common Mermaid diagram types are recoloured. Colours you set with `classDef` or `style` still take precedence.
 - `theme.css` is about 5 MB because the fonts are embedded.
 
