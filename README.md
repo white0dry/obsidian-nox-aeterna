@@ -11,7 +11,7 @@
 - Dark only.
 - Typography for English and Simplified Chinese, with automatic CJK–Latin spacing.
 - Fonts are embedded, so the theme works offline and makes no network requests.
-- 35 Style Settings options, with a settings page in English or Chinese. Most decorations can be turned off.
+- 37 Style Settings options, with a settings page in English or Chinese. Most decorations can be turned off.
 - Built for the desktop app and tested on Obsidian 1.14 (Windows).
 
 ## Screenshots
@@ -81,7 +81,7 @@ Add `|noframe` after an image to leave that image unframed.
 
 | Group | Options |
 |---|---|
-| Atmosphere | Texture and its strength (1) · Lightning under the file list and its brightness (0.45) · Vignette and its strength (0.62) |
+| Atmosphere | Texture and its strength (1) · Lightning under the file list and its brightness (0.45) · Lightning animation: the bolts stay hidden and strike now and then (off) · Vignette and its strength (0.62) |
 | Ornaments | Title ornament · Heading ornaments · Ornamental horizontal rule · Callout decoration · Callout Latin labels · Card frames · Sidebar card spacing (8 px) · Themed or native callout icons · Folder icons (3 styles) · Outline style (3 styles) · Image style (3 styles) · Themed or native task checkboxes · Left-aligned H1 and note title |
 | Interface | Auto-hide view header · Auto-hide ribbon · Auto-hide vault switcher · Auto-collapse sidebar buttons (on). Hidden items reappear on hover. |
 | Typography | Chinese heading font (Noto Serif SC / Huiwen Mincho, installed separately / STSong) · Body line height (1.85) · Body width (46rem, with Readable line length on) · Body alignment · CJK–Latin spacing · Latin curly quotes · Sans-serif interface |

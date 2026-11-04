@@ -77,6 +77,10 @@ settings:
     min: 0.1
     max: 1
     step: 0.05
+-   id: nl-storm-flow
+    title: Lightning animation
+    title.zh: 闪电动态
+    type: class-toggle
 -   id: nl-no-vignette
     title: Disable vignette
     title.zh: 关闭暗角
@@ -901,11 +905,13 @@ body:not(.nl-no-deco-cards) .workspace-split.mod-sidedock .workspace-tabs {
   background-image: @@RASTER:grain@@;
   background-size: 256px 256px;
 }
-/* 文件列表底部：午夜领主盔甲式的分叉闪电纹 */
+/* 文件列表底部：午夜领主盔甲式的分叉闪电纹。拆两层：::before 底部那片蓝晕(上暗下亮)，::after 闪电本身(压在蓝晕上面)。
+   两层都是绝对定位、z-index auto，按先后画：蓝晕 → 闪电；文件列表 z-index 1 在最上面 */
 .workspace-split.mod-sidedock .workspace-leaf-content[data-type="file-explorer"] {
   position: relative;
 }
-.workspace-split.mod-sidedock .workspace-leaf-content[data-type="file-explorer"]::before {
+.workspace-split.mod-sidedock .workspace-leaf-content[data-type="file-explorer"]::before,
+.workspace-split.mod-sidedock .workspace-leaf-content[data-type="file-explorer"]::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -913,10 +919,13 @@ body:not(.nl-no-deco-cards) .workspace-split.mod-sidedock .workspace-tabs {
   opacity: var(--nl-storm-opacity);
   /* 固定像素尺寸贴右下角，不随面板缩放；图内左侧/顶部已渐隐，右缘就是面板边框。
      (别用 aspect-ratio + max-height：max-height 会按比例连带压窄宽度，图跟着缩、右缘露出切口) */
-  background: @@RASTER:storm@@ right bottom / 560px 560px no-repeat;
+  background: @@RASTER:storm-haze@@ right bottom / 560px 560px no-repeat;
   /* 面板比图矮时，顶部再按固定像素渐隐，不在面板顶边硬切 */
   -webkit-mask-image: linear-gradient(transparent, #000 140px);
   mask-image: linear-gradient(transparent, #000 140px);
+}
+.workspace-split.mod-sidedock .workspace-leaf-content[data-type="file-explorer"]::after {
+  background-image: @@RASTER:storm@@;
 }
 .workspace-leaf-content[data-type="file-explorer"] > .nav-files-container {
   position: relative;
@@ -926,8 +935,36 @@ body:not(.nl-no-deco-cards) .workspace-split.mod-sidedock .workspace-tabs {
 body:not(.nl-no-storm) .workspace-leaf-content[data-type="file-explorer"] .tree-item-inner {
   text-shadow: 0 0 2px var(--background-secondary), 0 0 5px var(--background-secondary);
 }
-body.nl-no-storm .workspace-leaf-content[data-type="file-explorer"]::before {
+body.nl-no-storm .workspace-leaf-content[data-type="file-explorer"]::before,
+body.nl-no-storm .workspace-leaf-content[data-type="file-explorer"]::after {
   display: none;
+}
+/* 闪电动态(Style Settings「闪电动态」打开才有，默认关 = 闪电纹常亮)：闪电平时完全看不见，每道闪电各自隔一阵打一次——
+   从顶上沿主干、分叉一段段亮下来(最前一小段最亮)，主干到底后整道闪一下(有时补一闪)再暗下去，落点周围的氛围渐变跟着亮暗。
+   整套画在一张带 SMIL 动画的 SVG 里(tools/lightning.py sidebar_flow)，叠在蓝晕上：每道闪电和闪电纹同一套飘带(形状、粗细渐变、亮度都一样)，
+   各自套自己的遮罩一段段露出来，互不「借光」。分两张图：主闪电 + 右缘那道贴面板右缘(和闪电纹一样)；左边那道单独一张贴面板左缘
+   (往左挪 150px = lightning.FLOW_LEFT_X，主干离左缘约 40px)——闪电纹里它在图最左，260px 宽的面板只露出一截分叉，单独亮像悬空；
+   整张图一起挪的话，宽面板里它又会跑到中间。两张各有各的时间轴，几道闪电本来就各打各的，不需要同步。
+   这时常亮的闪电纹那层不画。两次打闪之间没有动画在跑，每道闪电整组也只在打闪那一两秒显示：浏览器平时一帧不出。
+   蓝晕照常亮着(用户：不闪时窗口上暗下亮的渐变要有)。系统设了减少动态效果时回到常亮 */
+body.nl-storm-flow .workspace-split.mod-sidedock .workspace-leaf-content[data-type="file-explorer"]::before {
+  background-image: @@ORN:storm-flow@@, @@ORN:storm-flow-left@@, @@RASTER:storm-haze@@;
+  background-position: right bottom, -150px bottom, right bottom;
+  background-size: 560px 560px, 560px 560px, 560px 560px;
+  /* 单独成合成层：打闪时每帧只重画这一层，不连带重画底下卡片的纸纹和角花(实测整套界面里 CPU 减半) */
+  will-change: transform;
+}
+body.nl-storm-flow .workspace-split.mod-sidedock .workspace-leaf-content[data-type="file-explorer"]::after {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.nl-storm-flow .workspace-split.mod-sidedock .workspace-leaf-content[data-type="file-explorer"]::before {
+    background-image: @@RASTER:storm-haze@@;
+    background-size: 560px 560px;
+  }
+  body.nl-storm-flow:not(.nl-no-storm) .workspace-split.mod-sidedock .workspace-leaf-content[data-type="file-explorer"]::after {
+    display: block;
+  }
 }
 .workspace-split.mod-left-split .workspace-leaf-content {
   box-shadow: inset -18px 0 30px -24px rgba(0, 0, 0, 0.8);

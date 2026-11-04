@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import ornaments as O  # noqa: E402
 
 THEME_NAME = "Nox Aeterna"
-VERSION = "1.0.8"
+VERSION = "1.0.9"
 VAULT = Path(r"C:\Users\DELL\Documents\Obsidian Vault")
 DIST = ROOT
 
@@ -93,6 +93,12 @@ def font_faces() -> str:
     return "/* ---- embedded fonts (OFL 1.1) ---- */\n" + "\n".join(out)
 
 
+def svg_uri_text(svg: str) -> str:
+    """不用 base64 的 SVG：只转义 % 和 #，外面用单引号包(SVG 里属性都用双引号)，比 base64 小约四分之一"""
+    assert "'" not in svg and "\n" not in svg and "\\" not in svg
+    return "url('data:image/svg+xml," + svg.replace("%", "%25").replace("#", "%23") + "')"
+
+
 def webp_uri(data: bytes) -> str:
     return f'url("data:image/webp;base64,{b64(data)}")'
 
@@ -131,7 +137,12 @@ def ornaments() -> dict:
         # 位图(构建时栅格化：SVG 滤镜不进主题)
         "RASTER:atmos": webp_uri(R.render_webp(O.tex_atmos(1024), 1024, 1024, quality=72)),
         "RASTER:grain": webp_uri(R.render_webp(O.tex_grain(256), 256, 256, quality=60)),
-        "RASTER:storm": webp_uri(R.render_webp(L.sidebar_storm(), L.SIDEBAR_W, L.SIDEBAR_H, scale=1.5, quality=82)),
+        # 闪电纹分两张：闪电本身 + 底部蓝晕(平滑渐变，70px 小图拉大即可；和闪电画在一张里时 WebP 压渐变要多 50KB)
+        "RASTER:storm": webp_uri(R.render_webp(L.sidebar_storm("bolts"), L.SIDEBAR_W, L.SIDEBAR_H, scale=1.5, quality=82)),
+        "RASTER:storm-haze": webp_uri(R.render_webp(L.sidebar_storm("haze"), L.SIDEBAR_W, L.SIDEBAR_H, scale=0.125, quality=90)),
+        # 闪电动态：带 SMIL 动画的矢量图(不能栅格化)，贴面板右缘(主闪电 + 右缘那道)、贴左缘(左边那道)各一张
+        "ORN:storm-flow": svg_uri_text(L.sidebar_flow(L.FLOW_RIGHT_BOLTS)),
+        "ORN:storm-flow-left": svg_uri_text(L.sidebar_flow(L.FLOW_LEFT_BOLTS)),
     }
 
 
